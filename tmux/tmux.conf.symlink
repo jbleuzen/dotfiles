@@ -11,7 +11,11 @@ set-option -g default-terminal "tmux-256color"
 set -as terminal-features 'xterm*:extkeys'
 
 set -g allow-passthrough on
-set -g extended-keys on
+# Disable extended-keys when using mosh
+set-hook -g client-attached \
+  'if -F "#{m:*extkeys*,#{client_termfeatures}}" \
+    "set -s extended-keys on" \
+    "set -s extended-keys off"'
 
 #  make FocusGained and FocusLost work inside tmux
 set -g focus-events on
