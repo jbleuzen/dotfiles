@@ -91,7 +91,10 @@ return {
 				cwd_prompt = true,
 				cwd_prompt_shorten_len = 32, -- shorten prompt beyond this length
 				cwd_prompt_shorten_val = 1, -- shortened path parts length
-				fd_opts = "--type f --exclude '*.ttf' --exclude '*.woff*' --exclude '*.git'",
+				-- Only lists text files (rg and grep -I skip binary files), same fallback order as fzf-lua
+				cmd = vim.fn.executable("fd") == 1 and "fd --type f --exclude '*.git' -X grep -lI ''"
+					or vim.fn.executable("rg") == 1 and "rg --files-with-matches --no-messages ''"
+					or "find . -type f -not -path '*/.git/*' -exec grep -lI '' {} + | sed 's|^\\./||'",
 				git_icons = true, -- show git icons?
 			},
 			quickfix = {
