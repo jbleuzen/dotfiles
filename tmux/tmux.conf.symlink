@@ -192,14 +192,14 @@ bind -T copy-mode-vi WheelUpPane   send-keys -X -N3 scroll-up
 bind -T copy-mode-vi WheelDownPane send-keys -X -N3 scroll-down
 
 bind -n WheelUpPane \
-  if-shell -Ft= "#{?pane_in_mode,1,#{mouse_button_flag}}" \
+  if-shell -Ft= "#{?pane_in_mode,1,#{mouse_any_flag}}" \
     "send-keys -N3 -Mt=" \
     "if-shell -Ft= '#{alternate_on}' \
       'send-keys -N3 -t= Up' \
       'copy-mode -et=; send-keys -N3 -Mt='"
 
 bind -n WheelDownPane \
-  if-shell -Ft= "#{?pane_in_mode,1,#{?mouse_button_flag,1,#{?alternate_on,0,1}}}" \
+  if-shell -Ft= "#{?pane_in_mode,1,#{?mouse_any_flag,1,#{?alternate_on,0,1}}}" \
     "send-keys -N3 -Mt=" \
     "send-keys -N3 -t= Down"
 # When scrolling with mouse wheel, reduce number of scrolled rows per tick to "2" (default is 5)
@@ -217,8 +217,8 @@ set -g pane-active-border-style fg=colour237,bg=colour16
 set -g pane-border-style fg=colour237,bg=colour234
 set -g window-style "bg=colour234"
 set -g window-active-style "bg=terminal"
-set -g popup-style "bg=terminal"
-set -g popup-border-style "fg=colour237,bg=terminal"
+# set -g popup-style "bg=terminal"
+# set -g popup-border-style "fg=colour237,bg=terminal"
 # Display the pane name if it doesn't contain "local" or "NVIM" in it
 set -g pane-border-status top
 # #{?test,yes,no}
