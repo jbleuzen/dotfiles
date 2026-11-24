@@ -42,7 +42,7 @@ alias du='du -h'
 alias rake='noglob rake'
 
 # Get current public IP
-alias ip='dig +short myip.opendns.com @resolver1.opendns.com'
+alias publicip='dig +short myip.opendns.com @resolver1.opendns.com'
 
 alias json='python -m json.tool'
 # alias for launchctl to work in tmux
