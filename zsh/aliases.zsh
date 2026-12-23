@@ -35,7 +35,7 @@ alias cdr='if [ "`git rev-parse --show-cdup`" != "" ]; then cd `git rev-parse --
 alias json="python -m json.tool"
 
 # I am huma 
-alias df='df -h'
+alias df='df -h | grep -v docker' # Filtering docker prevents showing docker overlay mounts
 alias du='du -h'
 
 # for rake task with argument
